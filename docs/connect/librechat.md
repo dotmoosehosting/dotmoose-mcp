@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - You run the LibreChat instance, or its operator will add this for you. This is a server config file, not a per-user button.
-- Honest note: LibreChat documents OAuth fields for remote servers, but we have not verified the DotMoose Account flow there. Tools and Public are the safe path.
+- For the Account server, the instance needs `DOMAIN_SERVER` set to its real public address, because the DotMoose sign-in returns there. Each user signs in with their own DotMoose account.
 
 ## Steps
 
@@ -35,7 +35,13 @@ mcpServers:
   dotmoose-public:
     type: streamable-http
     url: https://mcp.dotmoose.com/public/mcp
+  dotmoose:
+    type: streamable-http
+    url: https://mcp.dotmoose.com/mcp
+    requiresOAuth: true
 ```
+
+Leave the `dotmoose` Account block out if nobody on the instance is a DotMoose customer. `requiresOAuth: true` with no `oauth` block is the whole setup: LibreChat discovers the DotMoose sign-in and registers itself the first time a user connects, and the sign-in returns to `${DOMAIN_SERVER}/api/mcp/dotmoose/oauth/callback`. Keep the `type` lines, because an entry with no type defaults to the older SSE.
 
 Apply the config the way you normally apply `librechat.yaml` changes for your version, which may mean restarting LibreChat.
 
@@ -57,6 +63,12 @@ Public test (if you added Public):
 
 ```text
 Use DotMoose Public to list the DotMoose products that fit a small WordPress site.
+```
+
+Account test (existing customers, after sign-in). This only reads, it changes nothing:
+
+```text
+Use DotMoose Account to show my active DotMoose services and their current status. Do not change anything.
 ```
 
 ## How to tell it worked

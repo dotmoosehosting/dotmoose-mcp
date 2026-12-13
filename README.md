@@ -10,7 +10,7 @@ This repository contains public connection metadata and documentation. The produ
 
 There is nothing to download, install, or start on your computer. DotMoose hosts these servers. Pick your AI, paste one URL or follow the clicks, turn it on in a chat, and run the test prompt in the guide to prove it worked.
 
-Guides cover [Claude](docs/connect/claude.md), [ChatGPT](docs/connect/chatgpt.md), [Codex](docs/connect/codex.md), [Claude Code](docs/connect/claude-code.md), [Cursor](docs/connect/cursor.md), [VS Code with Copilot](docs/connect/vscode.md), [Perplexity](docs/connect/perplexity.md), [Grok](docs/connect/grok.md), [Mistral](docs/connect/mistral.md), [Gemini CLI](docs/connect/gemini-cli.md), and [many more](docs/connect/README.md), plus an honest list of AIs that cannot add a custom MCP server yet.
+Guides cover [Claude](docs/connect/claude.md), [ChatGPT](docs/connect/chatgpt.md), [Codex](docs/connect/codex.md), [Claude Code](docs/connect/claude-code.md), [Cursor](docs/connect/cursor.md), [VS Code with Copilot](docs/connect/vscode.md), [Perplexity](docs/connect/perplexity.md), [Grok](docs/connect/grok.md), [Mistral](docs/connect/mistral.md), [Gemini](docs/connect/gemini.md), [Gemini CLI](docs/connect/gemini-cli.md), [Microsoft Copilot](docs/connect/microsoft-copilot.md), [Manus](docs/connect/manus.md), and [many more](docs/connect/README.md), and a guide for any other MCP client, including apps that only run local commands.
 
 Most people should start with DotMoose Tools (`https://mcp.dotmoose.com/tools/mcp`) or DotMoose Public (`https://mcp.dotmoose.com/public/mcp`). Neither needs an account or a sign-in.
 

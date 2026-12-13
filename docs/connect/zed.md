@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - Zed with a model or provider set up for the Agent Panel.
-- Honest note: Zed's docs document remote MCP servers by URL, with tools and prompts, but do not name the transport. DotMoose is Streamable HTTP. The test prompt below is how you confirm it works in your version.
+- No DotMoose account for Tools and Public. Zed connects remote servers by URL, and the Account server signs you in with the standard MCP OAuth flow.
 
 ## Steps
 
@@ -45,7 +45,7 @@ Or edit settings yourself. User settings are `~/.config/zed/settings.json` on ma
 }
 ```
 
-For a server that needs sign-in and has no Authorization header configured, Zed prompts you to authenticate with the standard MCP OAuth flow. Customers can try the Account URL the same way. Never put a DotMoose password or token in a header.
+For a server that needs sign-in and has no Authorization header configured, Zed prompts you to authenticate with the standard MCP OAuth flow. Customers add the Account URL the same way, with no headers, and Zed prompts for the DotMoose sign-in. Never put a DotMoose password or token in a header.
 
 ## How to use it in a chat
 

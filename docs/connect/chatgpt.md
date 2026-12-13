@@ -20,7 +20,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 ## What you need
 
-- A ChatGPT Business or Enterprise/Edu workspace, on the web. OpenAI's help page lists custom MCP servers for Business and Enterprise/Edu on ChatGPT web only, not mobile. If you are on a personal plan and do not see the option below, that is why. Use [Claude](claude.md), [Perplexity](perplexity.md), or [Codex](codex.md) instead.
+- A ChatGPT Business or Enterprise/Edu workspace, on the web. On a personal plan, or on your phone? See [ChatGPT personal plans and mobile](chatgpt-personal.md).
 - Permission: in Business, only admins and owners can create and publish custom MCP plugins. In Enterprise/Edu, admins and owners can, and an admin can grant selected members **Create plugins with MCPs**.
 - You do not need to turn on Developer Mode first. Older guides that say so are out of date.
 
@@ -81,7 +81,7 @@ More things to ask once it works:
 
 ## Common problems
 
-- **No Add custom MCP server option:** your plan, role, or workspace policy does not allow it. Ask your workspace admin.
+- **No Add custom MCP server option:** ask your workspace admin for the role or permission above.
 - **Tools look out of date or calls start failing after working:** open the connection in **Plugins**, select **Refresh**, confirm the details, then start a new conversation. An admin may need to do the refresh.
 - **Account access expired:** sign in again when ChatGPT asks.
 - **It says the URL is wrong or will not connect:** check the URL ends in `/mcp` and has no spaces or trailing punctuation. Copy it again from the table at the top of this page.

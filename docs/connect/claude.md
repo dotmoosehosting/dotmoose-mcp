@@ -75,7 +75,7 @@ More things to ask once it works:
 ## Common problems
 
 - **"You already have a connector with this URL":** it is already added. Look in your connectors list instead of adding it again.
-- **You cannot add it on Team or Enterprise:** an Owner has to add it for the organization.
+- **Team or Enterprise:** an Owner adds it for the organization first, then you connect it.
 - **Wrong URL typed:** the URL and sign-in settings cannot be edited after adding. Remove the connector and add it again.
 - **Free plan limit:** Free allows one custom connector. Remove the old one, or upgrade.
 - **It says the URL is wrong or will not connect:** check the URL ends in `/mcp` and has no spaces or trailing punctuation. Copy it again from the table at the top of this page.

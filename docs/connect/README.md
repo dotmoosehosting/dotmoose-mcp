@@ -28,15 +28,21 @@ Not sure? Connect Tools. It is the most useful one for most people, and it works
 | --- | --- | --- |
 | [Claude (web and Desktop)](claude.md) | Clicks only | Free plan can add one custom connector. Team and Enterprise owners add it for the org. |
 | [ChatGPT (web)](chatgpt.md) | Clicks only | Business and Enterprise/Edu on the web, admin or owner to create it. No Developer Mode needed. |
+| [ChatGPT (personal plans and mobile)](chatgpt-personal.md) | Clicks only | Desktop app on your own computer, web when your account shows it, plugins on mobile. |
+| [Gemini (website and app)](gemini.md) | Clicks only | Personal Google Account, 18 or over, in the US, History on. Set up on the web, use it on your phone. |
+| [Microsoft Copilot](microsoft-copilot.md) | Clicks only | Your organization, a Copilot Studio agent, or Copilot in VS Code. |
+| [Manus](manus.md) | Clicks only | Connectors, Create, Add MCP by URL. |
 | [Perplexity](perplexity.md) | Clicks only | Pick Streamable HTTP under Advanced. |
 | [Grok](grok.md) | Clicks only | Available to all Grok users. Team admins provision it for Business. |
 | [Mistral (Le Chat, now Vibe Work)](mistral.md) | Clicks only | Administrator feature. On your own Free or Pro account, you are the admin. |
-| [Microsoft 365 Copilot](microsoft-365-copilot.md) | Admin clicks | Microsoft 365 admins only. Tools and Public. |
+| [Microsoft 365 Copilot](microsoft-365-copilot.md) | Admin clicks | The admin walk-through for a whole organization. |
 | [Raycast](raycast.md) | Clicks only | Then mention DotMoose with `@` in AI Chat. |
 | [LM Studio](lm-studio.md) | One copy-paste | Local models. Small models may prefer Public, which has fewer tools. |
 | [Cherry Studio](cherry-studio.md) | Clicks only | Remember to attach it to an agent. |
 | [Open WebUI](open-webui.md) | Admin clicks | Admin adds it, users switch it on per chat. |
 | [LibreChat](librechat.md) | Server config | For whoever runs the instance. |
+| [AnythingLLM](anythingllm.md) | One copy-paste | Desktop or Docker. The transport word is `streamable`. |
+| [Any other MCP client](any-mcp-client.md) | URL or one copy-paste | Every other AI, including apps that only run local commands. |
 
 ### Coding AIs and editors
 
@@ -51,12 +57,14 @@ Not sure? Connect Tools. It is the most useful one for most people, and it works
 | [Zed](zed.md) | Clicks only | Remote servers by URL. |
 | [Gemini CLI](gemini-cli.md) | One command | Check eligibility first. Use `httpUrl`, not `url`. |
 | [Cline](cline.md) | Clicks only | Set the transport to Streamable HTTP. |
-| [Continue](continue.md) | One copy-paste | Agent mode only. Tools and Public. |
+| [Continue](continue.md) | One copy-paste | Agent mode. |
 | [Goose](goose.md) | One command to try | One-session try-out, or keep it in config. |
 | [Warp](warp.md) | Clicks only | Settings, Agents, MCP servers. |
-| [Kiro](kiro.md) | One copy-paste | Where Amazon Q Developer users should go now. |
+| [Kiro](kiro.md) | One copy-paste | AWS's current coding AI. |
 | [Kilo Code](kilo-code.md) | Clicks only | Remote (HTTP) server. |
 | [OpenCode](opencode.md) | One command | `opencode mcp add`. |
+| [Amazon Q Developer](amazon-q.md) | Clicks only | Existing IDE plugins. Transport `http`, browser sign-in for Account. |
+| [Roo Code](roo-code.md) | One copy-paste | Existing installs. The `type` line is required. |
 
 Every guide has the same shape: what you need, exact steps, how to turn it on in a chat, a first test prompt, how to tell it worked, common problems, and how to remove it.
 
@@ -70,22 +78,9 @@ Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who
 
 It worked if your AI shows a real tool call, such as `check_tls_certificate`, and answers from that result. A smooth answer with no tool call does not prove anything.
 
-## Not supported yet, or limited
+## Your AI is not in the tables?
 
-Honest list, checked against official documentation in December 2026. We would rather tell you this than give you steps that do not exist.
-
-| AI | Situation | Closest working option |
-| --- | --- | --- |
-| Gemini website and app (gemini.google.com) | Google documents custom apps by MCP server URL, but only for people 18 or over **in the US**, with a personal Google Account, History on, and English only for now. That leaves out Canadian users, and the official page does not spell out no-auth or OAuth details, so we are not publishing click steps we cannot stand behind. Source: https://support.google.com/gemini/answer/17209137 | [Claude](claude.md) or [Perplexity](perplexity.md) in a browser, or [Gemini CLI](gemini-cli.md) if you are eligible. If you are in the US and eligible, Google's page above is the place to start: add the custom app in the web app, then type `@` in a chat and select it. |
-| Microsoft Copilot (personal) | We could not find an official procedure to add a custom MCP server by URL to personal Copilot. That is not proof it is impossible, so we are not claiming either way. | [Microsoft 365 Copilot](microsoft-365-copilot.md) if your work admin will add it, [VS Code with Copilot](vscode.md), or [Claude](claude.md). |
-| ChatGPT personal plans and mobile | OpenAI's help page lists custom MCP servers for Business and Enterprise/Edu on ChatGPT web only. | [Codex](codex.md), [Claude](claude.md), or [Perplexity](perplexity.md). |
-| Amazon Q Developer | Still documents HTTP MCP in its IDE plugins, but AWS is discontinuing support for those plugins and new sign-ups have ended. | [Kiro](kiro.md). |
-| Roo Code | Shut down and archived in May 2026. | [Cline](cline.md) or [Kilo Code](kilo-code.md). |
-| AnythingLLM | Remote MCP is documented in a config file, but the official pages we checked do not show the full remote entry or an OAuth flow, so we will not guess the exact syntax. Sources: https://docs.anythingllm.com/mcp-compatibility/desktop | [Open WebUI](open-webui.md) or [LM Studio](lm-studio.md), or follow AnythingLLM's own page with the Tools URL. |
-| Manus | Custom MCP by URL is documented, but two official pages give different click paths and neither names the transport or no-auth support. Sources: https://manus.im/docs/integrations/custom-mcp | Try the Tools URL under its custom MCP or connectors settings and use the test prompt above to see if it takes. If not, use [Claude](claude.md). |
-| Any AI that only runs local (stdio) servers | DotMoose is a hosted remote server. There is no DotMoose program to run on your computer, and we do not recommend unofficial bridge tools that ask for your credentials. | Pick any client in the tables above. |
-
-If your AI is missing, check whether it can add a **remote MCP server by URL** or **Streamable HTTP**. If it can, paste `https://mcp.dotmoose.com/tools/mcp`, choose no authentication, and run the test prompt. Tell us at https://dotmoose.com/support/ and we will add a guide.
+It still connects. [Any other MCP client](any-mcp-client.md) covers both shapes: paste the Tools URL if your AI takes a remote MCP server by URL, or use the standard local bridge if it only runs local commands. Then run the test prompt above, and tell us at https://dotmoose.com/support/ so we add it a guide of its own.
 
 ## If something goes wrong
 

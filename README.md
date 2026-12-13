@@ -4,6 +4,16 @@ Official Model Context Protocol endpoints for DotMoose hosting, domains, support
 
 This repository contains public connection metadata and documentation. The production implementation remains operated by DotMoose so customers do not need to install or run a local server.
 
+## Connect DotMoose to your AI
+
+**New here? Start with the [plain-language connection guides](docs/connect/README.md).**
+
+There is nothing to download, install, or start on your computer. DotMoose hosts these servers. Pick your AI, paste one URL or follow the clicks, turn it on in a chat, and run the test prompt in the guide to prove it worked.
+
+Guides cover [Claude](docs/connect/claude.md), [ChatGPT](docs/connect/chatgpt.md), [Codex](docs/connect/codex.md), [Claude Code](docs/connect/claude-code.md), [Cursor](docs/connect/cursor.md), [VS Code with Copilot](docs/connect/vscode.md), [Perplexity](docs/connect/perplexity.md), [Grok](docs/connect/grok.md), [Mistral](docs/connect/mistral.md), [Gemini CLI](docs/connect/gemini-cli.md), and [many more](docs/connect/README.md), plus an honest list of AIs that cannot add a custom MCP server yet.
+
+Most people should start with DotMoose Tools (`https://mcp.dotmoose.com/tools/mcp`) or DotMoose Public (`https://mcp.dotmoose.com/public/mcp`). Neither needs an account or a sign-in.
+
 ## Endpoints
 
 | Endpoint | Authentication | Intended use |
@@ -74,7 +84,7 @@ codex plugin marketplace add dotmoosehosting/dotmoose-mcp
 
 Restart the desktop app, open the Plugins Directory, select the DotMoose source, and install DotMoose. The install includes the public discovery, public diagnostic, and OAuth-protected account endpoints. Authentication opens only when an account-scoped tool needs it.
 
-For direct testing in ChatGPT Developer Mode, add `https://mcp.dotmoose.com/mcp` as a custom MCP server.
+To add a DotMoose server to ChatGPT on the web, see the [ChatGPT guide](docs/connect/chatgpt.md). OpenAI's current flow adds custom MCP servers from Plugins and does not need Developer Mode, and its help page lists Business and Enterprise/Edu on the web.
 
 The root plugin is the all-in-one local install. OpenAI's public review flow accepts one MCP server per plugin, so [docs/openai-submission.md](docs/openai-submission.md) documents the separately validated account, discovery, and diagnostics submission bundles.
 
@@ -85,6 +95,8 @@ Add either endpoint to your user or project `mcp.json`. Cursor can also install 
 ### Claude, VS Code, and other MCP clients
 
 Use the remote Streamable HTTP URL in the client's MCP server settings. Choose the public endpoint for anonymous discovery or the account endpoint for OAuth-protected customer operations.
+
+Step-by-step guides for each AI, with exact clicks, config files, test prompts, and removal steps, are in [docs/connect](docs/connect/README.md).
 
 ## What the tools do
 

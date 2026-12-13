@@ -23,7 +23,35 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Windsurf is now Devin Desktop, and its current agent is Devin Local. Cascade has been removed, so older Cascade guides that use `serverUrl` are out of date. This page follows the current Devin docs.
 - Team and Enterprise admins can turn MCP off or allowlist servers. Once one server is allowlisted, all others are blocked.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Devin Local in Code mode, with your project open. Approve the file edit if Devin asks. This adds DotMoose to this project.
+
+```text
+Connect DotMoose to this app for me by editing .devin/mcp_config.json in the project folder. Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to restart the app or start a new Devin Local session, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"url": "https://mcp.dotmoose.com/mcp"} under mcpServers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to run devin mcp login dotmoose in a terminal, or complete the DotMoose sign-in in my browser if prompted on first use.
+```
+
+
+## Manual steps
 
 Add the servers to the Devin MCP config file:
 
@@ -113,5 +141,6 @@ Steps and labels above were checked against these official pages in December 202
 - [Devin: MCP configuration](https://docs.devin.ai/cli/extensibility/mcp/configuration)
 - [Devin Desktop changelog](https://docs.devin.ai/desktop/changelog)
 - [Devin Local overview](https://docs.devin.ai/desktop/devin-local/overview)
+- [Devin Local modes](https://docs.devin.ai/desktop/devin-local/modes)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

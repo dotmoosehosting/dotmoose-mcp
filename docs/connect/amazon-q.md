@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - An existing Amazon Q Developer plugin in your IDE, such as VS Code or JetBrains. AWS has set April 30, 2027 as the end of support date for the IDE plugins, and existing customers keep access until then. New to this family? Start with [Kiro](kiro.md).
 - No DotMoose account for Tools and Public.
 
+## Easy setup
+
+Setup lives in the plugin panel, so Amazon Q writes the right config file for you. Start with Tools: name `dotmoose-tools`, transport `http`, URL `https://mcp.dotmoose.com/tools/mcp`, headers empty, no authentication. The clicks are right below.
+
 ## Steps
 
 Add it in the plugin itself, so Amazon Q writes the right config file for you.

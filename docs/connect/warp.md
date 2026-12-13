@@ -22,7 +22,34 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 - Warp, with agents turned on.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this to the Warp Agent. Warp has a built-in `/agent-add-mcp` skill for exactly this, and it always asks you to approve an MCP config edit, so approve the change when it asks. This uses your global Warp file, which Warp starts by default, instead of a project file you would have to turn on again each session.
+
+```text
+/agent-add-mcp Connect DotMoose to Warp globally. Create or edit ~/.warp/.mcp.json so its mcpServers object includes exactly these entries:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both are Streamable HTTP servers with no authentication and no headers. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me to check Settings > Agents > MCP servers and make sure both DotMoose servers are started, start a new agent conversation, and run this test there: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers: add this line to the prompt above before you send it.
+
+```text
+Also add a "dotmoose" entry in the same mcpServers object, with only "url": "https://mcp.dotmoose.com/mcp". That is DotMoose Account. It uses OAuth browser sign-in, so I will sign in on the DotMoose page Warp opens when the server first starts. Never ask me for my password in chat.
+```
+
+## Manual steps
 
 1. Open **Settings > Agents > MCP servers**.
 2. Click **+ Add**.

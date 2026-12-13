@@ -23,6 +23,16 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - LM Studio 0.3.17 or newer, with a local model that can call tools.
 - A remote server is a `url` entry in `mcp.json`, exactly as shown below, with no extra fields.
 
+## Easy setup: one click
+
+LM Studio has an official one-click install link. Click one, review what LM Studio shows, and confirm:
+
+- [Add DotMoose Tools to LM Studio](https://lmstudio.ai/install-mcp?name=dotmoose-tools&config=eyJ1cmwiOiJodHRwczovL21jcC5kb3Rtb29zZS5jb20vdG9vbHMvbWNwIn0%3D) (40 checks, no authentication)
+- [Add DotMoose Public to LM Studio](https://lmstudio.ai/install-mcp?name=dotmoose-public&config=eyJ1cmwiOiJodHRwczovL21jcC5kb3Rtb29zZS5jb20vcHVibGljL21jcCJ9) (8 tools, no authentication)
+- Customers: [Add DotMoose Account to LM Studio](https://lmstudio.ai/install-mcp?name=dotmoose-account&config=eyJ1cmwiOiJodHRwczovL21jcC5kb3Rtb29zZS5jb20vbWNwIn0%3D), then sign in only on the DotMoose page LM Studio opens.
+
+Prefer to see the file yourself? The manual steps below add exactly the same URLs.
+
 ## Steps
 
 1. In LM Studio, open the right-hand sidebar and the **Program** tab.
@@ -103,6 +113,7 @@ Open **Install > Edit mcp.json** again, delete the DotMoose entries, and save. A
 Steps and labels above were checked against these official pages in December 2026. Apps change, so if a button has moved, these pages are the source of truth.
 
 - [LM Studio: MCP](https://lmstudio.ai/docs/app/mcp)
+- [LM Studio: Add to LM Studio button](https://lmstudio.ai/docs/app/mcp/deeplink)
 - [LM Studio: Remote MCP integrations](https://lmstudio.ai/docs/integrations/mcp-remote)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

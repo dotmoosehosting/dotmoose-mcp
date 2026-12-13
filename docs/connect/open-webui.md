@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Open WebUI, and admin access to add the server. Open WebUI supports native Streamable HTTP MCP.
 - If you will use OAuth, set a stable `WEBUI_SECRET_KEY` first, as its docs say.
 
+## Easy setup
+
+An admin adds DotMoose once in **Settings > Integrations**, and it is a few clicks. Add an MCP connector with URL `https://mcp.dotmoose.com/tools/mcp`, **Auth: None**, and Connection ID `dotmoose-tools`. Verify, save, and users can turn it on in chat.
+
 ## Steps
 
 1. As an admin, open **Settings > Integrations**.

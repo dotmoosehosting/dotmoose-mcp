@@ -22,6 +22,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 - Raycast with AI. HTTP servers also work on iOS.
 
+## Easy setup
+
+Run **Install MCP Server** in Raycast. Paste name `DotMoose Tools`, choose **HTTP**, and use URL `https://mcp.dotmoose.com/tools/mcp` with headers empty. Tools needs no authentication. Press install, then mention it with `@` in AI Chat.
+
 ## Steps
 
 1. Run the **Install MCP Server** command, or open **Manage MCP Servers** and choose **Install New Server**.

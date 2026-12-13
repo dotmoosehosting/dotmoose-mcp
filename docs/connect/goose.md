@@ -23,7 +23,43 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Goose Desktop or the Goose CLI. Goose calls MCP servers extensions.
 - No DotMoose account for Tools and Public.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Goose with the built-in Developer extension turned on. It is on by default, and it gives Goose the file and shell tools this needs. Approve the file or terminal permission if your permission mode asks. Goose keeps extensions in one user config file, so this setup covers every project.
+
+```text
+Connect DotMoose to Goose. Edit my Goose config file: ~/.config/goose/config.yaml on macOS and Linux, or %APPDATA%\Block\goose\config\config.yaml on Windows. Add these entries under extensions, exactly as written. Note Goose uses streamable_http with an underscore, and uri, not url:
+
+extensions:
+  dotmoose-tools:
+    type: streamable_http
+    name: dotmoose-tools
+    enabled: true
+    uri: "https://mcp.dotmoose.com/tools/mcp"
+    headers: {}
+    env_keys: []
+    envs: {}
+    timeout: 300
+  dotmoose-public:
+    type: streamable_http
+    name: dotmoose-public
+    enabled: true
+    uri: "https://mcp.dotmoose.com/public/mcp"
+    headers: {}
+    env_keys: []
+    envs: {}
+    timeout: 300
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP with no authentication. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me to restart Goose and start a new session, because hand edits to the config file usually need a restart and extension changes apply to future sessions, then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers: add this line to the prompt above before you send it.
+
+```text
+Also add a dotmoose entry in the same extensions list and the same shape, with type: streamable_http, name: dotmoose, enabled: true, uri: "https://mcp.dotmoose.com/mcp", headers: {}, env_keys: [], envs: {}, and timeout: 300. That is DotMoose Account. It uses OAuth browser sign-in, so I will sign in on the DotMoose page Goose opens. Never ask me for my password in chat.
+```
+
+## Manual steps
 
 ### Quick try, one session only
 
@@ -101,7 +137,7 @@ More things to ask once it works:
 
 ## Common problems
 
-- **Old SSE entry:** Goose does not support SSE. Use `streamable_http`.
+- **Old SSE entry:** Use `streamable_http` for DotMoose.
 - **Added it but the open chat cannot see it:** start a new session.
 - **Company network:** corporate or airgapped setups can stop extensions activating.
 - **It says the URL is wrong or will not connect:** check the URL ends in `/mcp` and has no spaces or trailing punctuation. Copy it again from the table at the top of this page.
@@ -119,5 +155,7 @@ Steps and labels above were checked against these official pages in December 202
 
 - [Goose: Using extensions](https://goose-docs.ai/docs/getting-started/using-extensions/)
 - [Goose: Config files](https://goose-docs.ai/docs/guides/config-files/)
+
+- [Goose: Developer extension](https://goose-docs.ai/docs/mcp/developer-mcp/)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

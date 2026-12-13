@@ -24,7 +24,34 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - OAuth sign-in works in the IDE and CLI. On Web and Mobile, use Tools and Public.
 - Amazon Q Developer users: AWS is ending support for the Q Developer IDE plugins and points people to Kiro, so set DotMoose up here.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Kiro in the IDE or CLI, with your project open. Kiro can edit the workspace config file itself. Accept the file change, and approve any command permission, if Kiro asks. On Web and Mobile, use the manual steps below.
+
+```text
+Connect DotMoose to Kiro for this workspace. Create or edit .kiro/settings/mcp.json so its mcpServers object includes exactly these entries:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP with no authentication. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me: Kiro reconnects servers automatically when the file is saved, so start a new chat and run this test there: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers: add this line to the prompt above before you send it.
+
+```text
+Also add a "dotmoose" entry in the same mcpServers object, with only "url": "https://mcp.dotmoose.com/mcp". That is DotMoose Account, in the IDE or CLI. It uses OAuth browser sign-in, so I will sign in on the DotMoose page in my browser. Never ask me for my password in chat.
+```
+
+## Manual steps
 
 1. Open the command palette and run **Kiro: Open user MCP config (JSON)**, or **Kiro: Open workspace MCP config (JSON)** for one project.
 2. Add DotMoose:
@@ -101,5 +128,7 @@ Steps and labels above were checked against these official pages in December 202
 
 - [Kiro: MCP configuration](https://kiro.dev/docs/mcp/configuration/)
 - [Kiro: MCP](https://kiro.dev/docs/mcp/)
+
+- [Kiro: Permission modes](https://kiro.dev/docs/chat/autopilot/)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

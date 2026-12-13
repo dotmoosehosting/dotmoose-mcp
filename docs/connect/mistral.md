@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - A Mistral account. Le Chat is now Vibe, and chat.mistral.ai is still the way in.
 - Custom connectors are an administrator feature. On Free and Pro, the account owner is the administrator by default, so if it is your own account you can do this.
 
+## Easy setup
+
+Connector setup lives on the **Connectors** page, and it is a few clicks. Add a custom MCP connector named `dotmoosetools` (Mistral names have no spaces) with URL `https://mcp.dotmoose.com/tools/mcp`. Mistral detects that Tools needs no authentication.
+
 ## Steps
 
 1. Open the **Connectors** page.

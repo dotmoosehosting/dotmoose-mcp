@@ -23,7 +23,35 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Zed with a model or provider set up for the Agent Panel.
 - No DotMoose account for Tools and Public. Zed connects remote servers by URL, and the Account server signs you in with the standard MCP OAuth flow.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into the Zed Agent Panel in the Write profile, with your project open. Approve the file edit if Zed asks, and trust the project if Zed shows Restricted Mode, because project settings only load for a trusted project. This adds DotMoose to this project.
+
+```text
+Connect DotMoose to this app for me by editing .zed/settings.json in the project folder (preserve any comments already in the file). Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "context_servers": {
+    "dotmoose-tools": {
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to restart Zed, trust the project if asked, check Settings, then AI, then MCP Servers for a green dot, and start a new Agent Panel thread, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"url": "https://mcp.dotmoose.com/mcp"} under context_servers, with no headers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to complete the DotMoose sign-in in my browser when Zed prompts me to authenticate.
+```
+
+
+## Manual steps
 
 1. Open **Settings > AI > MCP Servers**.
 2. Click **Add Server**, then **Add Remote Server**.
@@ -103,5 +131,6 @@ Steps and labels above were checked against these official pages in December 202
 
 - [Zed: MCP](https://zed.dev/docs/ai/mcp.md)
 - [Zed: Agent settings](https://zed.dev/docs/ai/agent-settings)
+- [Zed: Worktree trust](https://zed.dev/docs/worktree-trust)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

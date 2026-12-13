@@ -23,7 +23,35 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - A JetBrains IDE with AI Assistant (a JetBrains AI subscription or trial is usually required), or Junie.
 - In AI Assistant, a remote server is a `url` entry over Streamable HTTP, which is Tools and Public with no extra fields. The Account browser sign-in lives in Junie, in the Junie section below.
 
-## Steps
+## Easy setup: paste this to your AI
+
+This prompt is for **Junie**, which reads a project MCP file. Paste it into Junie in Code mode, with your project open, and approve the file edit if Junie asks. AI Assistant keeps its MCP servers in the IDE settings screen, so for AI Assistant use the manual steps below.
+
+```text
+Connect DotMoose to this app for me by editing .junie/mcp/mcp.json in the project root. Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to start a new Junie task and check /mcp (restart the IDE or Junie CLI first if the servers do not appear), and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"url": "https://mcp.dotmoose.com/mcp"} under mcpServers, with no type field. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to type /mcp, select dotmoose where it shows Authorization required, choose Authorize, and sign in on the DotMoose page in my browser.
+```
+
+
+## Manual steps
 
 ### AI Assistant
 

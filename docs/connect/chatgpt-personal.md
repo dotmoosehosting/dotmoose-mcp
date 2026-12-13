@@ -24,6 +24,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - The desktop app route below works on your own computer with no workspace admin. The web route needs **Add custom MCP server** to appear in your account's **Plugins**.
 - No DotMoose account for Tools and Public. Workspaces have their own guide: [ChatGPT (web)](chatgpt.md).
 
+## Easy setup
+
+The simplest personal route is the desktop app: **Settings > MCP servers > Add server**. Paste name `dotmoose-tools`, choose **Streamable HTTP**, and use URL `https://mcp.dotmoose.com/tools/mcp` with no authentication. Save, restart, then type `/mcp` in a new chat to check it.
+
 ## Steps
 
 ### On your own computer: the ChatGPT desktop app

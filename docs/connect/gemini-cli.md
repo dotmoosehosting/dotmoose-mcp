@@ -23,7 +23,35 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Gemini CLI access. Important: Google says that on June 18, 2026, Gemini CLI stopped serving Google AI Pro and Ultra users and free Gemini Code Assist for individuals. It remains available through Gemini Code Assist Standard or Enterprise, and through paid Gemini API keys. If Gemini CLI will not sign you in, that is likely why, and it is not a DotMoose problem.
 - This is the developer command-line tool. For the Gemini website and app, see [Gemini](gemini.md).
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Gemini CLI in a folder you trust. Approve the file edit if Gemini CLI asks. This adds DotMoose to this project. Project settings only load in a trusted folder. For all projects, use the manual `-s user` route below.
+
+```text
+Connect DotMoose to this app for me by editing .gemini/settings.json in the project folder. Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "httpUrl": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "httpUrl": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to exit and start a new Gemini CLI session in this folder, trust the folder if asked, and check /mcp, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"httpUrl": "https://mcp.dotmoose.com/mcp"} under mcpServers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to run /mcp auth dotmoose in the new session and sign in on the DotMoose page in my browser.
+```
+
+
+## Manual steps
 
 ```bash
 gemini mcp add --transport http -s user dotmoose-tools https://mcp.dotmoose.com/tools/mcp

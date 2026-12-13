@@ -24,7 +24,28 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - MCP in Continue only works in agent mode.
 - This guide connects Tools and Public: each entry is `type: streamable-http` plus the DotMoose URL, with no account, no `apiKey`, and no headers. The Account server needs a browser OAuth sign-in, so use a client in this guide set whose Account section shows that sign-in.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Open your project, switch Continue to agent mode, and paste this in. Continue can create the project file for you. Approve the file or terminal permission if it asks. This connects Tools and Public in this project. The Account server needs a browser OAuth sign-in, so use a client in this guide set whose Account section shows that sign-in for your account.
+
+```text
+Connect DotMoose to Continue for this project. Create .continue/mcpServers/dotmoose.yaml (note the plural folder name, mcpServers) with exactly this content:
+
+name: DotMoose
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: dotmoose-tools
+    type: streamable-http
+    url: https://mcp.dotmoose.com/tools/mcp
+  - name: dotmoose-public
+    type: streamable-http
+    url: https://mcp.dotmoose.com/public/mcp
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP with no authentication, no apiKey, and no headers. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me: Continue refreshes its config when the file is saved, so start a new chat in agent mode, make sure DotMoose is on in the tools menu, and run this test there: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+## Manual steps
 
 Create a file in your project at `.continue/mcpServers/dotmoose.yaml`. Note the plural folder name, `mcpServers`.
 
@@ -77,7 +98,7 @@ More things to ask once it works:
 
 ## Common problems
 
-- **No tools at all:** you are probably not in agent mode, or your model does not support tool calling.
+- **No tools at all:** you are probably not in agent mode, or your model cannot call tools.
 - **File ignored:** the folder must be `.continue/mcpServers`, plural, and a standalone file needs `name`, `version`, and `schema`.
 - **Transport spelling:** Continue uses `streamable-http` with a hyphen.
 - **It says the URL is wrong or will not connect:** check the URL ends in `/mcp` and has no spaces or trailing punctuation. Copy it again from the table at the top of this page.
@@ -96,5 +117,7 @@ Steps and labels above were checked against these official pages in December 202
 - [Continue: MCP](https://docs.continue.dev/customize/deep-dives/mcp)
 - [Continue: Configuration](https://docs.continue.dev/customize/deep-dives/configuration)
 - [Continue: Reference](https://docs.continue.dev/reference)
+
+- [Continue: How Agent Mode Works](https://docs.continue.dev/ide-extensions/agent/how-it-works)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

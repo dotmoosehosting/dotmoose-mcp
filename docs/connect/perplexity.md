@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - A Perplexity account. Perplexity's help page does not state a plan requirement for custom remote connectors.
 - In an organization, an admin adds connectors, or turns on **Allow members to add custom connectors** (off by default).
 
+## Easy setup
+
+Connector setup lives in **Plugins**, and it is a few clicks. Add a remote MCP connector named `DotMoose Tools` with URL `https://mcp.dotmoose.com/tools/mcp`. Set authentication to **None**, transport to **Streamable HTTP**, and network access to **Public**.
+
 ## Steps
 
 1. Click **Plugins** in the sidebar.

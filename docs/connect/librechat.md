@@ -20,12 +20,23 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 ## What you need
 
-- You run the LibreChat instance, or its operator will add this for you. This is a server config file, not a per-user button.
+- A LibreChat account whose role can create MCP servers, or an operator who can edit the server config file for you.
 - For the Account server, the instance needs `DOMAIN_SERVER` set to its real public address, because the DotMoose sign-in returns there. Each user signs in with their own DotMoose account.
 
-## Steps
+## Easy setup
 
-Add this to `librechat.yaml`:
+If your role can create servers, setup is a few clicks in the app, with no file edit and no restart:
+
+1. Open **MCP Settings** in the side panel and click **Add MCP** (the **+** button).
+2. **Name:** `DotMoose Tools`. **MCP Server URL:** `https://mcp.dotmoose.com/tools/mcp`. **Transport:** **Streamable HTTPS**.
+3. **Authentication:** **None (Auto-detect)**. Check **I trust this application**, then click **Create**.
+4. Repeat for Public if you want it. Customers can add the Account URL the same way and leave authentication on **None (Auto-detect)** so LibreChat switches to the DotMoose browser sign-in, or pick **OAuth** and leave the client fields empty. Never type a DotMoose password into LibreChat.
+
+If the **+** button is not there, your operator can use the file setup below.
+
+## Steps for operators: librechat.yaml
+
+Use this when in-app creation is turned off, or to make DotMoose available to everyone with MCP permission. Add this to `librechat.yaml`:
 
 ```yaml
 mcpServers:
@@ -98,6 +109,7 @@ Remove the DotMoose blocks from `librechat.yaml` and apply the config again.
 
 Steps and labels above were checked against these official pages in December 2026. Apps change, so if a button has moved, these pages are the source of truth.
 
+- [LibreChat: MCP](https://www.librechat.ai/docs/features/mcp)
 - [LibreChat: MCP servers](https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/mcp_servers)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

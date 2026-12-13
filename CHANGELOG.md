@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added plain-language connection 34 connection guides covering the major AI apps and tools and any other MCP client, with a pick-your-AI index, first test prompts, common problems, and removal steps.
+- Added 35 plain-language connection guides covering the major AI apps and tools and any other MCP client, with a pick-your-AI index, prompt-first setup where the AI can set itself up, one-click install links where they exist, manual steps, first test prompts, common problems, and removal steps.
 
 ## 1.2.0 - 2026-10-24
 

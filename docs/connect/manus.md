@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - A Manus account. Custom servers must be reachable over HTTPS, and DotMoose URLs already are.
 - No DotMoose account for Tools and Public.
 
+## Easy setup
+
+Connector setup lives in **Connectors**, and it is a few clicks. Choose **Create > Add MCP by URL**, paste name `DotMoose Tools` with URL `https://mcp.dotmoose.com/tools/mcp`, and leave key, token, and header fields empty. Save it, then turn it on for your task.
+
 ## Steps
 
 1. In Manus, open **Connectors**.

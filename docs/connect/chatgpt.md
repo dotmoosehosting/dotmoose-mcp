@@ -24,6 +24,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Permission: in Business, only admins and owners can create and publish custom MCP plugins. In Enterprise/Edu, admins and owners can, and an admin can grant selected members **Create plugins with MCPs**.
 - You do not need to turn on Developer Mode first. Older guides that say so are out of date.
 
+## Easy setup
+
+Connector setup lives in **Plugins**, and it is a few clicks for someone with permission. Choose **Add custom MCP server**, paste name `DotMoose Tools` with URL `https://mcp.dotmoose.com/tools/mcp`, and set **No authentication**. Create and install the plugin, then pick it in a new chat.
+
 ## Steps
 
 Do this once for each DotMoose server you want.

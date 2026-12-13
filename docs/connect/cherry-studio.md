@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Cherry Studio.
 - No DotMoose account for Tools and Public. Customers can add the Account server too: leave the headers field empty and Cherry Studio opens the DotMoose sign-in in your browser.
 
+## Easy setup
+
+Setup lives in **Settings > MCP > MCP Servers**, and it is a few clicks. Choose **Add > Quick Create**, pick streamable HTTP, and paste name `DotMoose Tools` with URL `https://mcp.dotmoose.com/tools/mcp`. Tools needs no authentication. Enable it, then enable DotMoose for your agent.
+
 ## Steps
 
 1. Open **Settings > MCP > MCP Servers**.

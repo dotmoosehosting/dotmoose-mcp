@@ -23,7 +23,30 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Codex CLI, the ChatGPT desktop app, or the IDE extension. They share the same MCP settings on the same computer.
 - No DotMoose account for Tools and Public.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into a local Codex chat in the CLI, desktop app, or IDE extension. Codex will likely ask approval to edit its config outside your workspace. Approve that one file edit if the path and change look right. This adds DotMoose for you on this computer, across the local Codex surfaces that share the config.
+
+```text
+Connect DotMoose to this app for me by editing ~/.codex/config.toml (ask me for approval to edit outside the workspace if your sandbox requires it). Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+[mcp_servers.dotmoose-tools]
+url = "https://mcp.dotmoose.com/tools/mcp"
+
+[mcp_servers.dotmoose-public]
+url = "https://mcp.dotmoose.com/public/mcp"
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to start a new Codex session (in the desktop app, restart the app if the servers do not appear), check /mcp, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in the DotMoose Account server as [mcp_servers.dotmoose] with url = "https://mcp.dotmoose.com/mcp". It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to run codex mcp login dotmoose in a terminal, or select Authenticate in the desktop app, and sign in on the DotMoose page in my browser.
+```
+
+
+## Manual steps
 
 ### Easiest: in the desktop app
 
@@ -129,5 +152,6 @@ Steps and labels above were checked against these official pages in December 202
 
 - [Codex: Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp)
 - [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference)
+- [Codex: Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

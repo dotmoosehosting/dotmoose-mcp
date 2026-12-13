@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - Gemini CLI access. Important: Google says that on June 18, 2026, Gemini CLI stopped serving Google AI Pro and Ultra users and free Gemini Code Assist for individuals. It remains available through Gemini Code Assist Standard or Enterprise, and through paid Gemini API keys. If Gemini CLI will not sign you in, that is likely why, and it is not a DotMoose problem.
-- This is the developer command-line tool, not the Gemini website. For the website, see the [not supported yet](README.md#not-supported-yet-or-limited) section.
+- This is the developer command-line tool. For the Gemini website and app, see [Gemini](gemini.md).
 
 ## Steps
 

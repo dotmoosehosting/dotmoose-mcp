@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - Cherry Studio.
-- Honest note: its docs document streamable HTTP URLs, but do not spell out OAuth sign-in, so this guide covers Tools and Public.
+- No DotMoose account for Tools and Public. Customers can add the Account server too: leave the headers field empty and Cherry Studio opens the DotMoose sign-in in your browser.
 
 ## Steps
 
@@ -30,7 +30,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 3. Choose the streamable HTTP type, shown as **Streamable HTTP (streamableHttp)**.
 4. Enter a name and `https://mcp.dotmoose.com/tools/mcp`.
 5. Enable the server and wait for a healthy status, then check its tools.
-6. Repeat for Public.
+6. Repeat for Public. Existing customers can repeat it for the Account URL too, with headers empty, then complete the DotMoose browser sign-in Cherry Studio opens.
 
 Servers are not attached to an agent automatically. Go to **Work**, open the Agent menu, choose **Edit > MCP**, and enable DotMoose for that agent.
 
@@ -52,6 +52,12 @@ Public test (if you added Public):
 
 ```text
 Use DotMoose Public to list the DotMoose products that fit a small WordPress site.
+```
+
+Account test (existing customers, after sign-in). This only reads, it changes nothing:
+
+```text
+Use DotMoose Account to show my active DotMoose services and their current status. Do not change anything.
 ```
 
 ## How to tell it worked

@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - Cline in your editor, or the Cline CLI.
-- Honest note: Cline's CLI documents an **Authorize OAuth** step. Its editor docs do not spell out the OAuth flow, so Tools and Public are the safe start in the editor.
+- Tools and Public need no account. For the Account server, the Cline CLI has an **Authorize OAuth** step that opens the DotMoose sign-in in your browser.
 
 ## Steps
 

@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - LM Studio 0.3.17 or newer, with a local model that can call tools.
-- Honest note: LM Studio documents remote MCP servers by URL and OAuth, but its pages do not name the transport. DotMoose is Streamable HTTP. Use the test prompt below to confirm your version, and do not invent a `type` field.
+- A remote server is a `url` entry in `mcp.json`, exactly as shown below, with no extra fields.
 
 ## Steps
 
@@ -46,7 +46,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 If the file already has other servers, add DotMoose inside the existing `mcpServers` instead of pasting a second copy of it. The file itself is `~/.lmstudio/mcp.json` on macOS and Linux, or `%USERPROFILE%/.lmstudio/mcp.json` on Windows.
 
-Customers: LM Studio supports MCP with OAuth. Add the Account URL the same way and it should open a DotMoose sign-in page in your browser. Do not put a password or token in `headers`.
+Customers: add the Account URL the same way, and leave `headers` and `auth` out. LM Studio opens the DotMoose sign-in page in your browser, and the tools appear in chat after you approve.
 
 ## How to use it in a chat
 

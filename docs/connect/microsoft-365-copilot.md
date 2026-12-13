@@ -21,8 +21,8 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - This is for Microsoft 365 admins, not individual users. You need Global Administrator or AI Administrator, plus a developer name, website URL, privacy policy URL, and terms of use URL.
-- Personal Microsoft Copilot has no official procedure we could find for adding a custom MCP server by URL. See the [not supported yet](README.md#not-supported-yet-or-limited) section.
-- Honest note: Microsoft's page does not name the transport, and its OAuth route expects a registered app with a client ID and secret. Tools and Public with **No Auth** are the clean fit here. Do not try to bolt the DotMoose Account server on with a made-up secret.
+- Setting up Copilot for yourself, or adding DotMoose to a Copilot Studio agent? See [Microsoft Copilot](microsoft-copilot.md).
+- This guide adds Tools and Public: a display name, a description, the Base URL, and **No Auth**. An authenticated connector here needs an OAuth app registered ahead of time in the Teams Developer Portal, so customers who want their DotMoose account in Copilot use the Copilot Studio route in the guide above.
 
 ## Steps
 

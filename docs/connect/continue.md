@@ -22,7 +22,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 - Continue in your editor, with a model that supports tool calling.
 - MCP in Continue only works in agent mode.
-- Honest note: Continue's docs do not document a browser OAuth sign-in flow, so this guide covers Tools and Public only. Do not try to work around that by pasting a token into a header. Use another client for the Account server.
+- This guide connects Tools and Public: each entry is `type: streamable-http` plus the DotMoose URL, with no account, no `apiKey`, and no headers. The Account server needs a browser OAuth sign-in, so use a client in this guide set whose Account section shows that sign-in.
 
 ## Steps
 

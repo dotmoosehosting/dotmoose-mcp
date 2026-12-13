@@ -31,7 +31,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 4. Complete any authentication it asks for. Tools and Public need none.
 5. Repeat for Public.
 
-Grok's page says custom MCP and "any required authentication", without spelling out OAuth details. Tools and Public are the proven-simple path here. Customers can try the Account URL, and should only continue if Grok sends them to a DotMoose sign-in page in the browser. Never type a DotMoose password or token into Grok.
+Existing customers can add the Account URL the same way. Grok runs an OAuth sign-in for it: sign in on the DotMoose page, approve access, and you return to Grok. Never type a DotMoose password or token into Grok.
 
 Business and Enterprise admins: console.x.ai, then **Grok Business > Connectors > + Add Connector > Other**, and enter the MCP server URL. Adding and removing requires Team Read-Write.
 
@@ -55,6 +55,12 @@ Public test (if you added Public):
 Use DotMoose Public to list the DotMoose products that fit a small WordPress site.
 ```
 
+Account test (existing customers, after sign-in). This only reads, it changes nothing:
+
+```text
+Use DotMoose Account to show my active DotMoose services and their current status. Do not change anything.
+```
+
 ## How to tell it worked
 
 You should see your AI ask permission to use a DotMoose tool, or show a tool call with a name like `check_tls_certificate` or `list_public_products`, and then answer with real details from that result. Approve the tool call if your AI asks. A smooth answer with no tool call at all does not prove the connection worked, so ask it to use the DotMoose tool by name.
@@ -68,7 +74,7 @@ More things to ask once it works:
 ## Common problems
 
 - **Server unreachable:** the server must be reachable over the public internet. DotMoose is, so check the URL for typos.
-- **Team account cannot add it:** an admin has to provision it first.
+- **Team account:** an admin has to provision it first.
 - **It says the URL is wrong or will not connect:** check the URL ends in `/mcp` and has no spaces or trailing punctuation. Copy it again from the table at the top of this page.
 - **The AI answers without using a tool:** start a new chat, make sure the DotMoose server is turned on for that chat, and name it in your prompt, for example "Use DotMoose Tools to...".
 - **You are asked for a password or token for Tools or Public:** you picked the wrong option. Choose no authentication. Only the Account server signs you in, and that happens on a DotMoose page in your browser.

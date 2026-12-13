@@ -21,7 +21,7 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 ## What you need
 
 - A JetBrains IDE with AI Assistant (a JetBrains AI subscription or trial is usually required), or Junie.
-- Honest note: JetBrains documents OAuth sign-in for Junie. Its AI Assistant MCP page does not document browser OAuth sign-in, so use Tools and Public in AI Assistant, and use Junie if you want the Account server.
+- In AI Assistant, a remote server is a `url` entry over Streamable HTTP, which is Tools and Public with no extra fields. The Account browser sign-in lives in Junie, in the Junie section below.
 
 ## Steps
 

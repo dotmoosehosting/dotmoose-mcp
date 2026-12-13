@@ -22,7 +22,38 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 - Kilo Code. It tries Streamable HTTP first, then falls back to SSE.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Kilo Code with your project open. Kilo has a built-in skill for reading and updating its own config, so it can do this for you. Approve the file or terminal permission if it asks.
+
+```text
+Connect DotMoose to Kilo Code for this project. Use the project config this project already has if there is one (kilo.json, kilo.jsonc, .kilo/kilo.json, or .kilo/kilo.jsonc). If there is none, create .kilo/kilo.jsonc. Add these entries under the top-level mcp key, exactly as written. Kilo uses mcp, not mcpServers:
+
+{
+  "mcp": {
+    "dotmoose-tools": {
+      "type": "remote",
+      "url": "https://mcp.dotmoose.com/tools/mcp",
+      "enabled": true
+    },
+    "dotmoose-public": {
+      "type": "remote",
+      "url": "https://mcp.dotmoose.com/public/mcp",
+      "enabled": true
+    }
+  }
+}
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP with no authentication and no headers. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me to start a new chat and run this test there: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers: add this line to the prompt above before you send it.
+
+```text
+Also add a "dotmoose" entry under the same mcp key, with "type": "remote", "url": "https://mcp.dotmoose.com/mcp", and "enabled": true. That is DotMoose Account. It uses OAuth browser sign-in, which Kilo starts automatically, so I will sign in on the DotMoose page in my browser. Never ask me for my password in chat.
+```
+
+## Manual steps
 
 1. In VS Code, open **Settings > MCP**.
 2. Choose **Add Server > Remote (HTTP)**.
@@ -104,5 +135,7 @@ In **Settings > MCP**, use the toggle to turn it off, or Delete to remove it.
 Steps and labels above were checked against these official pages in December 2026. Apps change, so if a button has moved, these pages are the source of truth.
 
 - [Kilo Code: Using MCP](https://kilo.ai/docs/automate/mcp/using-in-kilo-code)
+
+- [Kilo Code: Settings, including configuring with the agent](https://kilo.ai/docs/getting-started/settings)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

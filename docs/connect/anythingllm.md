@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - AnythingLLM Desktop, or your own AnythingLLM Docker instance.
 - This guide connects Tools and Public, which need no account. The Account server needs a browser OAuth sign-in, so use a client in this guide set whose Account section shows that sign-in.
 
+## Easy setup
+
+AnythingLLM keeps MCP servers in one small file in its storage folder. You paste the ready-made block in the steps below once, click **Refresh** on **Agent Skills**, and you are done. It starts with DotMoose Tools at `https://mcp.dotmoose.com/tools/mcp`, no authentication, plus Public. No Node, Python, or local server is needed.
+
 ## Steps
 
 DotMoose goes in one file: `plugins/anythingllm_mcp_servers.json`, inside your AnythingLLM storage folder.

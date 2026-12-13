@@ -24,6 +24,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Setting up Copilot for yourself, or adding DotMoose to a Copilot Studio agent? See [Microsoft Copilot](microsoft-copilot.md).
 - This guide adds Tools and Public: a display name, a description, the Base URL, and **No Auth**. An authenticated connector here needs an OAuth app registered ahead of time in the Teams Developer Portal, so customers who want their DotMoose account in Copilot use the Copilot Studio route in the guide above.
 
+## Easy setup
+
+This is one short admin form. In **Copilot > Connectors**, create an MCP connector with display name `DotMoose Tools`, Base URL `https://mcp.dotmoose.com/tools/mcp`, and **No Auth**. Save it, then roll it out to your test users or everyone.
+
 ## Steps
 
 1. In the Microsoft 365 admin center, go to **Copilot > Connectors**.

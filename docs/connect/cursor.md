@@ -23,7 +23,53 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Cursor. No DotMoose account for Tools and Public.
 - If your company manages Cursor, an admin may limit which MCP servers are allowed (**Team Settings > MCP Configuration**). If DotMoose is blocked, ask your admin.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Cursor chat with your project open, in a mode that can edit files. Approve the file edit if Cursor asks. This adds DotMoose to this project. Cursor cloud agents use servers configured on the web or by your team, so use this in the local app.
+
+```text
+Connect DotMoose to this app for me by editing .cursor/mcp.json in the project folder. Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to restart Cursor, check that both servers are turned on in Customize, and start a new chat, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"url": "https://mcp.dotmoose.com/mcp"} under mcpServers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to complete the DotMoose sign-in in my browser when Cursor asks.
+```
+
+### Or: one-click install links
+
+Cursor also has official MCP install links. GitHub will not make a `cursor:` link clickable, so copy one into your browser address bar and press Enter. Cursor opens and asks you to confirm before installing that one server.
+
+DotMoose Tools:
+
+```text
+cursor://anysphere.cursor-deeplink/mcp/install?name=dotmoose-tools&config=eyJ1cmwiOiJodHRwczovL21jcC5kb3Rtb29zZS5jb20vdG9vbHMvbWNwIn0%3D
+```
+
+DotMoose Public:
+
+```text
+cursor://anysphere.cursor-deeplink/mcp/install?name=dotmoose-public&config=eyJ1cmwiOiJodHRwczovL21jcC5kb3Rtb29zZS5jb20vcHVibGljL21jcCJ9
+```
+
+If your browser does not open a `cursor:` link, use the prompt above or the manual steps below.
+
+
+## Manual steps
 
 Custom servers go in a small file called `mcp.json`:
 
@@ -107,5 +153,6 @@ Turn it off in **Customize**, or remove its entry from `mcp.json` and restart Cu
 Steps and labels above were checked against these official pages in December 2026. Apps change, so if a button has moved, these pages are the source of truth.
 
 - [Cursor: Model Context Protocol](https://cursor.com/docs/context/mcp)
+- [Cursor: MCP install links](https://cursor.com/docs/mcp/install-links)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

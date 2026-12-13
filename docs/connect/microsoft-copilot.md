@@ -25,6 +25,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - For Copilot Studio: access to a Copilot Studio agent, in an environment whose policies allow the MCP server.
 - No DotMoose account for Tools and Public.
 
+## Easy setup
+
+For your own computer, the VS Code route in Route 3 is the simplest. For a Copilot Studio agent or an organization, setup lives in that admin or agent screen: paste name `DotMoose Tools`, URL `https://mcp.dotmoose.com/tools/mcp`, and no authentication. Pick your route below.
+
 ## Steps
 
 ### Route 1: your organization, added by an admin

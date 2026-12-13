@@ -24,6 +24,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - On Team and Enterprise, an Owner adds the connector for the organization first (an Enterprise member whose role includes managing organization libraries can also do it). Members then connect it themselves.
 - This works the same on claude.ai and in Claude Desktop. You do not need to edit any config file, and there is no local server to run.
 
+## Easy setup
+
+Connector setup lives in Claude settings, and it is a few clicks. Open https://claude.ai/customize/connectors, choose **Add custom connector**, and paste name `DotMoose Tools` with URL `https://mcp.dotmoose.com/tools/mcp`. Tools needs no authentication. Keep any setting Claude marks **Detected**, then add it and turn it on in a new chat.
+
 ## Steps
 
 1. Open your connectors: go to https://claude.ai/customize/connectors, or in the desktop app select **Customize** in the sidebar, then **Connectors**. If the sidebar shows **Plugins** instead, select **Plugins**.

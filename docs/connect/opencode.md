@@ -22,7 +22,38 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 
 - OpenCode.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into OpenCode in your project, in an agent that can edit files. OpenCode can update its own project config for you. Approve the file or terminal permission if your permission rules ask.
+
+```text
+Connect DotMoose to OpenCode for this project. Edit the project config this project already uses if there is one (opencode.json, opencode.jsonc, .opencode/opencode.json, or .opencode/opencode.jsonc). If there is none, create opencode.jsonc. Add these servers under mcp.servers, exactly as written. Current OpenCode puts servers under mcp.servers, not directly under mcp:
+
+{
+  "mcp": {
+    "servers": {
+      "dotmoose-tools": {
+        "type": "remote",
+        "url": "https://mcp.dotmoose.com/tools/mcp"
+      },
+      "dotmoose-public": {
+        "type": "remote",
+        "url": "https://mcp.dotmoose.com/public/mcp"
+      }
+    }
+  }
+}
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP with no authentication and no headers. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me to quit and start OpenCode again, check /mcps, and run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers: add this line to the prompt above before you send it.
+
+```text
+Also add a "dotmoose" server under the same mcp.servers, with "type": "remote" and "url": "https://mcp.dotmoose.com/mcp". That is DotMoose Account. OAuth is on by default for remote servers, so if it says it needs authentication I will run /mcps in OpenCode and sign in on the DotMoose page in my browser, or run opencode mcp auth dotmoose. Never ask me for my password in chat.
+```
+
+## Manual steps
 
 ```bash
 opencode mcp add dotmoose-tools --url https://mcp.dotmoose.com/tools/mcp
@@ -107,5 +138,7 @@ Set `"disabled": true` to pause a server, delete its config entry to remove it, 
 Steps and labels above were checked against these official pages in December 2026. Apps change, so if a button has moved, these pages are the source of truth.
 
 - [OpenCode: MCP servers](https://opencode.ai/docs/mcp-servers)
+
+- [OpenCode: Config](https://opencode.ai/docs/config)
 
 DotMoose tool list: [docs/tools.md](../tools.md). Support: https://dotmoose.com/support/

@@ -23,7 +23,43 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - VS Code with Copilot, AI features turned on, and a project folder open.
 - Copilot Business and Enterprise: your organization may have MCP servers in Copilot turned off by policy. It is disabled by default for organizations that configure that policy, so you may need an admin. This does not apply to Copilot Free, Pro, Pro+, or Max.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Copilot chat with **Copilot** selected as the session target and your project folder open, in a mode that can edit files. Approve the file edit and any server trust prompt if VS Code asks. This adds DotMoose to this workspace. The manual steps below cover the personal, all-workspaces route.
+
+```text
+Connect DotMoose to this app for me by editing .mcp.json at the workspace root (not .vscode/mcp.json). Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmooseTools": {
+      "type": "http",
+      "url": "https://mcp.dotmoose.com/tools/mcp",
+      "tools": [
+        "*"
+      ]
+    },
+    "dotmoosePublic": {
+      "type": "http",
+      "url": "https://mcp.dotmoose.com/public/mcp",
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to start a new Copilot chat with Copilot selected as the session target, accept any server trust prompt, and check the servers under Chat: Open Customizations, then MCP Servers, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmooseAccount": {"type": "http", "url": "https://mcp.dotmoose.com/mcp", "tools": ["*"]} under mcpServers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to complete the DotMoose sign-in in my browser when prompted, or use Authenticate in the server actions.
+```
+
+
+## Manual steps
 
 ### Easiest: click through it
 

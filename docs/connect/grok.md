@@ -23,6 +23,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - A Grok account. xAI says connectors are available to all Grok users.
 - Business and Enterprise teams are different: a team admin provisions the connector first.
 
+## Easy setup
+
+Connector setup lives at grok.com/connectors, and it is a few clicks. Choose **New Connector > Custom** and paste `https://mcp.dotmoose.com/tools/mcp` for DotMoose Tools. Tools needs no authentication. Then start a new chat with the connector on.
+
 ## Steps
 
 1. Go to grok.com/connectors.

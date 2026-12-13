@@ -24,7 +24,42 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - For the local-command route below: Node.js 18 or newer on the same computer.
 - No DotMoose account for Tools and Public.
 
-## Steps
+## Easy setup: paste this to your AI
+
+If your AI can edit files or run terminal commands on your computer, paste this in and let it set itself up. Approve the file or terminal permission if it asks. If your AI only chats, with no file or terminal access, use the manual steps below.
+
+```text
+Connect DotMoose to yourself. First find your own documented MCP config file or documented add-server command, from your official documentation or the config already on this computer. Do not guess a file path or field names. Prefer a project or workspace config if that is what you can reach. If the only config is outside this workspace, ask me to approve that file or terminal access first.
+
+Add two remote MCP servers, both Streamable HTTP with no authentication, no keys, and no headers:
+- DotMoose Tools, named dotmoose-tools: https://mcp.dotmoose.com/tools/mcp
+- DotMoose Public, named dotmoose-public: https://mcp.dotmoose.com/public/mcp
+
+Use your own documented field names and transport spelling for a streamable HTTP server, not SSE and not stdio. A config file often looks like this, but match the shape your app already uses:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "type": "streamable-http",
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "type": "streamable-http",
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+If you only run local commands (stdio), tell me that plainly instead of inventing a URL entry, and point me to the standard mcp-remote bridge steps in the DotMoose guide I got this prompt from. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me the exact restart, reload, or new chat you need before the new servers work, and tell me to run this test after that: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers: add this line to the prompt above before you send it.
+
+```text
+Also add DotMoose Account, named dotmoose, at https://mcp.dotmoose.com/mcp, as a Streamable HTTP server with OAuth browser sign-in and no headers. I will sign in on the DotMoose page in my browser. Never ask me for my password in chat. If your documented config has no OAuth sign-in for remote servers, leave Account out and tell me so plainly.
+```
+
+## Manual steps
 
 ### If it asks for a URL
 

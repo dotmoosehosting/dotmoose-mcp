@@ -23,7 +23,37 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Cline in your editor, or the Cline CLI.
 - Tools and Public need no account. For the Account server, the Cline CLI has an **Authorize OAuth** step that opens the DotMoose sign-in in your browser.
 
-## Steps
+## Easy setup: paste this to your AI
+
+This prompt is for the **Cline CLI**, whose MCP file has a known path. Approve file or terminal access outside the workspace if Cline asks, after checking the path. In the editor, Cline opens its own MCP settings JSON from the panel, so use the manual editor steps below there.
+
+```text
+Connect DotMoose to this app for me by editing ~/.cline/data/settings/cline_mcp_settings.json (ask me to approve file or terminal access outside the workspace if you need it; if CLINE_MCP_SETTINGS_PATH is set, edit that file instead). Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "type": "streamableHttp",
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "type": "streamableHttp",
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to exit and start a new Cline CLI session and check that the DotMoose tools appear, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"type": "streamableHttp", "url": "https://mcp.dotmoose.com/mcp"} under mcpServers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me to use Authorize OAuth in the cline mcp menu and sign in on the DotMoose page in my browser.
+```
+
+
+## Manual steps
 
 ### In the editor
 

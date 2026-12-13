@@ -8,9 +8,9 @@ This repository contains public connection metadata and documentation. The produ
 
 **New here? Start with the [plain-language connection guides](docs/connect/README.md).**
 
-There is nothing to download, install, or start on your computer. DotMoose hosts these servers. Pick your AI, paste one URL or follow the clicks, turn it on in a chat, and run the test prompt in the guide to prove it worked.
+There is nothing to download, install, or start on your computer. DotMoose hosts these servers. Muse and most coding AIs set themselves up from one prompt you paste into chat. Chat websites take a few clicks in settings, with the exact name and URL up front. Then run the test prompt in the guide to prove it worked.
 
-Guides cover [Claude](docs/connect/claude.md), [ChatGPT](docs/connect/chatgpt.md), [Codex](docs/connect/codex.md), [Claude Code](docs/connect/claude-code.md), [Cursor](docs/connect/cursor.md), [VS Code with Copilot](docs/connect/vscode.md), [Perplexity](docs/connect/perplexity.md), [Grok](docs/connect/grok.md), [Mistral](docs/connect/mistral.md), [Gemini](docs/connect/gemini.md), [Gemini CLI](docs/connect/gemini-cli.md), [Microsoft Copilot](docs/connect/microsoft-copilot.md), [Manus](docs/connect/manus.md), and [many more](docs/connect/README.md), and a guide for any other MCP client, including apps that only run local commands.
+35 guides cover [Muse](docs/connect/muse.md), [Claude](docs/connect/claude.md), [ChatGPT](docs/connect/chatgpt.md), [Codex](docs/connect/codex.md), [Claude Code](docs/connect/claude-code.md), [Cursor](docs/connect/cursor.md), [VS Code with Copilot](docs/connect/vscode.md), [Perplexity](docs/connect/perplexity.md), [Grok](docs/connect/grok.md), [Mistral](docs/connect/mistral.md), [Gemini](docs/connect/gemini.md), [Gemini CLI](docs/connect/gemini-cli.md), [Microsoft Copilot](docs/connect/microsoft-copilot.md), [Manus](docs/connect/manus.md), and [many more](docs/connect/README.md), and a guide for any other MCP client, including apps that only run local commands.
 
 Most people should start with DotMoose Tools (`https://mcp.dotmoose.com/tools/mcp`) or DotMoose Public (`https://mcp.dotmoose.com/public/mcp`). Neither needs an account or a sign-in.
 
@@ -96,7 +96,7 @@ Add either endpoint to your user or project `mcp.json`. Cursor can also install 
 
 Use the remote Streamable HTTP URL in the client's MCP server settings. Choose the public endpoint for anonymous discovery or the account endpoint for OAuth-protected customer operations.
 
-Step-by-step guides for each AI, with exact clicks, config files, test prompts, and removal steps, are in [docs/connect](docs/connect/README.md).
+Step-by-step guides, 35 in all, with prompt-first setup where the AI can set itself up, exact clicks or config files where it cannot, test prompts, and removal steps, are in [docs/connect](docs/connect/README.md).
 
 ## What the tools do
 

@@ -23,7 +23,32 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - An existing Roo Code install in your editor. Roo Code is no longer developed, so this guide is for an install that still works for you. Starting fresh? [Cline](cline.md) and [Kilo Code](kilo-code.md) read the same kind of config.
 - This guide connects Tools and Public, which need no account. The Account server needs a browser OAuth sign-in, so use a client in this guide set whose Account section shows that sign-in.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Roo Code with your project open, in a mode that can edit files. Approve the file or terminal permission if it asks. This connects Tools and Public in this project. The Account server needs a browser OAuth sign-in, so use a client in this guide set whose Account section shows that sign-in for your account.
+
+```text
+Connect DotMoose to Roo Code for this project. Create or edit .roo/mcp.json so its mcpServers object includes exactly these entries. The type line is required:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "type": "streamable-http",
+      "url": "https://mcp.dotmoose.com/tools/mcp",
+      "disabled": false
+    },
+    "dotmoose-public": {
+      "type": "streamable-http",
+      "url": "https://mcp.dotmoose.com/public/mcp",
+      "disabled": false
+    }
+  }
+}
+
+These are DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP with no authentication, no headers, and no local command. Merge this into the existing config if the file already exists. Preserve all existing MCP servers and settings, and do not overwrite the file. Do not add any password, token, header, or secret. Validate the syntax after editing, and show me exactly what changed. Then tell me to check the MCP settings view, make sure Enable MCP Servers is checked and the toggle next to each DotMoose server is on, start a new task, and run this test there: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+## Manual steps
 
 1. Open the MCP settings view from the top navigation of the Roo Code pane.
 2. Scroll to the bottom and click **Edit Global MCP** for every project, or **Edit Project MCP** for this project. The project file is `.roo/mcp.json`, and Roo Code creates it if it does not exist.

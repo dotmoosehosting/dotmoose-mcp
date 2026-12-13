@@ -23,7 +23,37 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - Claude Code installed and signed in.
 - A terminal. No DotMoose account for Tools and Public.
 
-## Steps
+## Easy setup: paste this to your AI
+
+Paste this into Claude Code in the project where you want DotMoose. Approve the file edit if Claude Code asks. This uses the project file, so DotMoose is added for this project and the file can be shared with the repo. For all projects, use the manual `--scope user` route below.
+
+```text
+Connect DotMoose to this app for me by editing .mcp.json in the project root. Create the file and any folder it needs if they do not exist. Add DotMoose Tools at https://mcp.dotmoose.com/tools/mcp and DotMoose Public at https://mcp.dotmoose.com/public/mcp. Both use Streamable HTTP and need no authentication. Use exactly this configuration:
+
+{
+  "mcpServers": {
+    "dotmoose-tools": {
+      "type": "http",
+      "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-public": {
+      "type": "http",
+      "url": "https://mcp.dotmoose.com/public/mcp"
+    }
+  }
+}
+
+Merge it into the existing config. Preserve all existing MCP servers and settings, and do not overwrite the file or any unrelated entry. If a DotMoose entry with one of these names already exists, update only that entry to match. Add no passwords, tokens, or secrets. Validate the syntax after editing and show me exactly what changed. Do not claim the new servers work in this session. When you are done, tell me to exit and start Claude Code again, approve the project servers when asked, and check /mcp, and then run this test in the new session: Use DotMoose Tools to check the TLS certificate for dotmoose.com and tell me who issued it and when it expires.
+```
+
+Existing DotMoose customers can add this optional line to the prompt above:
+
+```text
+Also merge in "dotmoose": {"type": "http", "url": "https://mcp.dotmoose.com/mcp"} under mcpServers. It uses OAuth browser sign-in. Never ask me for a password in chat. Tell me that after restarting Claude Code I should type /mcp, select dotmoose, choose Authenticate, and sign in on the DotMoose page in my browser.
+```
+
+
+## Manual steps
 
 Run these in a terminal, not inside a Claude Code session:
 

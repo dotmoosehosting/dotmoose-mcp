@@ -24,6 +24,10 @@ You can add one, two, or all three. Each one is a separate server, so add them o
 - A computer for setup. Google connects custom apps in the Gemini web app, and after setup the app is there in the Gemini mobile app and web app.
 - No DotMoose account for Tools and Public.
 
+## Easy setup
+
+Connector setup lives in Gemini Connected Apps settings, and it is a few clicks on a computer. Add a custom app with name `DotMoose Tools` and URL `https://mcp.dotmoose.com/tools/mcp`. Tools needs no authentication. Finish connecting it, then start a new chat.
+
 ## Steps
 
 1. On a computer, go to https://gemini.google.com

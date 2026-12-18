@@ -1,0 +1,44 @@
+name: Publish DotMoose Builder to the MCP Registry
+
+# Manual dispatch ONLY. No push, pull_request, schedule, or any other
+# trigger exists on purpose: this workflow runs on a self-hosted runner
+# attached to a public repository, and only a member with write access
+# may ever start it. The job additionally sits behind the
+# mcp-registry-publish environment, which requires an approving review
+# from the repository owner before any step runs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish server-builder.json via GitHub Actions OIDC
+    runs-on: [self-hosted, Linux, X64, mcp-registry-publisher]
+    environment: mcp-registry-publish
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Install mcp-publisher (pinned, checksum verified)
+        run: |
+          set -euo pipefail
+          VERSION="v1.8.37"
+          BASE="https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}"
+          curl -fsSL -o mcp-publisher.tar.gz "${BASE}/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL -o checksums.txt "${BASE}/registry_1.8.37_checksums.txt"
+          grep "mcp-publisher_linux_amd64.tar.gz" checksums.txt | sha256sum -c -
+          tar -xzf mcp-publisher.tar.gz mcp-publisher
+          ./mcp-publisher --help >/dev/null
+
+      - name: Log in to the MCP Registry with GitHub Actions OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server-builder.json
+        run: ./mcp-publisher publish server-builder.json

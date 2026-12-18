@@ -95,9 +95,22 @@ Calculators and builders, computed locally on the server:
 
 Targets must resolve only to public addresses; private, loopback, link-local, CGNAT, metadata, documentation, reserved, and multicast destinations are rejected before any connection. Internal monitoring endpoints and account data are not part of this surface.
 
+## Builder tools
+
+The Builder endpoint at `https://mcp.dotmoose.com/builder/mcp` needs no account. A project is carried by the project token returned when it starts; pass that token to the other builder tools.
+
+- `start_site_project`: Start a new DotMoose website project for a business. Returns a project token that carries the whole project. No account is needed to start.
+- `get_project_status`: Read the full current state of a website project from its project token in one call: business details, style, pages, coming soon page, and publish state.
+- `create_coming_soon`: Set the coming soon page for a website project and mark the project ready. Returns a summary of the page.
+- `update_site_content`: Update business details, style, pages, or the coming soon page of a website project in one call. Pages, when given, replace the whole page list.
+- `preview_site`: Preview a website project: a summary plus each page title and its section headings.
+- `export_site`: Export the full set of finished website files for a project, each file base64 encoded, when the site owner wants their own copy of the site files.
+
+Publishing a finished project to a DotMoose hosting service is an account operation: see `publish_site` under Account workflows.
+
 ## Account workflows
 
-The OAuth-protected endpoint currently exposes 64 tools. Clients discover the exact live schemas through `tools/list`. The main workflows are:
+The OAuth-protected endpoint currently exposes 90 tools. Clients discover the exact live schemas through `tools/list`. The main workflows are:
 
 - Inspect the authenticated session and granted scopes.
 - List services and inspect a service without exposing backend account identifiers.
@@ -109,6 +122,8 @@ The OAuth-protected endpoint currently exposes 64 tools. Clients discover the ex
 - Prepare a Managed App deployment from an immutable OCI digest.
 - Prepare a Managed App build from an exact GitHub HTTPS repository, ref, Dockerfile path, and context path.
 - Read deployment history and verify the deployed source, commit, immutable image, runtime, and managed HTTPS.
+- Publish a Builder project to a hosting service with `publish_site`, list the published versions with `list_site_versions`, and roll back to an earlier one with `restore_site_version`.
+- Connect a GitHub account with `connect_github` for source-based work.
 - Prepare other supported account actions and execute only a previously stored, confirmation-gated action ID.
 
 ## Example prompts
@@ -121,6 +136,8 @@ The OAuth-protected endpoint currently exposes 64 tools. Clients discover the ex
 - "What subnet is 203.0.113.0/24, and how many usable hosts does it have?"
 - "Show my active hosting services."
 - "Assess whether my Managed App service is ready to launch."
+- "Start a website project for my bakery in Calgary and set up its coming soon page."
+- "Publish the site I built with the Builder to my hosting service."
 - "Prepare a deployment from my GitHub repository, but do not execute it yet."
 - "Show the exact action awaiting confirmation before anything changes."
 

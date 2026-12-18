@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added the anonymous DotMoose Builder MCP endpoint at `https://mcp.dotmoose.com/builder/mcp`: start a website project, set its coming soon page, update content, preview, and export the finished files, all carried by a project token with no account needed. Added registry and Agent Plugin manifests for the Builder server (`server-builder.json`, `mcp-builder.json`) and the Builder entry in the all-in-one `mcp.json`.
+- The account endpoint gained four site tools, 90 in all: `publish_site`, `list_site_versions`, `restore_site_version`, and `connect_github`.
 - Added 35 plain-language connection guides covering the major AI apps and tools and any other MCP client, with a pick-your-AI index, prompt-first setup where the AI can set itself up, one-click install links where they exist, manual steps, first test prompts, common problems, and removal steps.
 
 ## 1.2.0 - 2026-10-24

@@ -20,12 +20,14 @@ Most people should start with DotMoose Tools (`https://mcp.dotmoose.com/tools/mc
 | --- | --- | --- |
 | `https://mcp.dotmoose.com/public/mcp` | None | Product and domain discovery, quotes, publication planning, and a secure first-party signup handoff |
 | `https://mcp.dotmoose.com/tools/mcp` | None | Public DNS, domain, mail, TLS, HTTP, and website diagnostics, Looking Glass probes from Canada, and network calculators |
+| `https://mcp.dotmoose.com/builder/mcp` | None | Start and shape a website project: coming soon page, content, preview, and export, carried by a project token |
 | `https://mcp.dotmoose.com/mcp` | OAuth 2.1 | Existing-customer account, service, support, diagnostics, and confirmation-gated operations |
 
 Health checks:
 
 - `https://mcp.dotmoose.com/public/healthz`
 - `https://mcp.dotmoose.com/tools/healthz`
+- `https://mcp.dotmoose.com/builder/healthz`
 - `https://mcp.dotmoose.com/healthz`
 
 The service uses stateless Streamable HTTP with the MCP `2026-07-28` protocol revision and a `2025-11-25` compatibility path for established clients.
@@ -58,6 +60,18 @@ For the free diagnostic tools, add the Tools endpoint instead:
 }
 ```
 
+To start a website project with the Builder, add the Builder endpoint. No account is needed; the project token returned by `start_site_project` carries the project through the other builder tools:
+
+```json
+{
+  "mcpServers": {
+    "dotmoose-builder": {
+      "url": "https://mcp.dotmoose.com/builder/mcp"
+    }
+  }
+}
+```
+
 Existing DotMoose customers can use the authenticated endpoint. Compatible clients open DotMoose authorization in the browser and request the scopes needed for the selected tool:
 
 ```json
@@ -82,7 +96,7 @@ The repository includes a portable Agent Plugin manifest. In supported local Cod
 codex plugin marketplace add dotmoosehosting/dotmoose-mcp
 ```
 
-Restart the desktop app, open the Plugins Directory, select the DotMoose source, and install DotMoose. The install includes the public discovery, public diagnostic, and OAuth-protected account endpoints. Authentication opens only when an account-scoped tool needs it.
+Restart the desktop app, open the Plugins Directory, select the DotMoose source, and install DotMoose. The install includes the public discovery, public diagnostic, website builder, and OAuth-protected account endpoints. Authentication opens only when an account-scoped tool needs it.
 
 To add a DotMoose server to ChatGPT on the web, see the [ChatGPT guide](docs/connect/chatgpt.md). OpenAI's current flow adds custom MCP servers from Plugins and does not need Developer Mode, and its help page lists Business and Enterprise/Edu on the web.
 
@@ -118,7 +132,18 @@ The Tools endpoint exposes 40 read-only tools that need no account:
 
 Targets must resolve only to public addresses. The diagnostic service rejects private, loopback, link-local, and reserved destinations. Results are point-in-time observations and each one links to the matching tool page on dotmoose.com.
 
-The account endpoint exposes tools for session and service discovery, support, diagnostics, security assessment, deployment planning, source and image deployment preparation, launch-readiness verification, and other account operations. See [docs/tools.md](docs/tools.md) for the supported workflows and safeguards.
+The Builder endpoint exposes six tools that need no account:
+
+- `start_site_project`
+- `get_project_status`
+- `create_coming_soon`
+- `update_site_content`
+- `preview_site`
+- `export_site`
+
+A project starts anonymously and is carried by its project token. Publishing a finished site to a hosting service happens through the account endpoint.
+
+The account endpoint exposes tools for session and service discovery, support, diagnostics, security assessment, deployment planning, source and image deployment preparation, launch-readiness verification, site publishing and version restore, GitHub connection, and other account operations. See [docs/tools.md](docs/tools.md) for the supported workflows and safeguards.
 
 ## Safe action model
 

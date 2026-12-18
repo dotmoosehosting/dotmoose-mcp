@@ -12,6 +12,10 @@
     "dotmoose-tools": {
       "type": "streamable-http",
       "url": "https://mcp.dotmoose.com/tools/mcp"
+    },
+    "dotmoose-builder": {
+      "type": "streamable-http",
+      "url": "https://mcp.dotmoose.com/builder/mcp"
     }
   }
 }
